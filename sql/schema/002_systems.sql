@@ -1,0 +1,11 @@
+-- +goose Up
+PRAGMA foreign_keys = OFF;
+CREATE TABLE systems(
+    id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+    name TEXT,
+    x INTEGER NOT NULL CHECK (x BETWEEN -499 AND 500),
+    y INTEGER NOT NULL CHECK (y BETWEEN -499 AND 500),
+    UNIQUE(x,y)
+);
+-- +goose Down
+DROP TABLE systems;
